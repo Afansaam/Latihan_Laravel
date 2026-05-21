@@ -7,9 +7,6 @@ use App\Models\Fakultas;
 
 class FakultasController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $fakultas = Fakultas::get();
@@ -17,26 +14,13 @@ class FakultasController extends Controller
         return response()->json($fakultas);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
-
-    {   //Validasi From
+    {
         $validator = \Validator::make($request->all(), [
             'nama_fakultas' => 'required',
             'singkatan' => 'required'
         ]);
 
-        //cek eror validasi from
         if($validator->fails()){
             return response()->json([
                 'status' => 'error',
@@ -60,35 +44,68 @@ class FakultasController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        //
+        $validator = \Validator::make($request->all(), [
+            'nama_fakultas' => 'required',
+            'singkatan' => 'required'
+        ]);
+
+        if($validator->fails()){
+            return response()->json([
+                'status' => 'error',
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
+        $fakultas = Fakultas::find($id);
+
+        if(!$fakultas){
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Data tidak ditemukan'
+            ], 404);
+        }
+
+        $fakultas->fill($request->all());
+        $update = $fakultas->save();
+
+        if($update){
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Data berhasil diupdate'
+            ]);
+        } else {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal update data'
+            ], 422);
+        }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        //
+        $fakultas = Fakultas::find($id);
+
+        if(!$fakultas){
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Data tidak ditemukan'
+            ], 404);
+        }
+
+        $hapus = $fakultas->delete();
+
+        if($hapus){
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Data berhasil dihapus'
+            ]);
+        } else {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal menghapus data'
+            ], 422);
+        }
     }
 }

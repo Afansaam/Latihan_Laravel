@@ -5,12 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+
+use App\Models\Fakultas;
+
 class Prodi extends Model
 {
     use HasFactory;
 
     protected $table = 'prodi';
-
     protected $primaryKey = 'prodi_id';
 
     protected $fillable = [
@@ -18,4 +20,9 @@ class Prodi extends Model
         'singkatan',
         'fakultas_id'
     ];
+
+    public function fakultas()
+    {
+        return $this->belongsTo(Fakultas::class, 'fakultas_id');
+    }
 }

@@ -10,11 +10,15 @@ class Fakultas extends Model
     use HasFactory;
 
     protected $table = 'fakultas';
-
     protected $primaryKey = 'fakultas_id';
 
     protected $fillable = [
         'nama_fakultas',
-        'singkatan'
+        'singkatan',
     ];
+
+    public function prodi()
+    {
+        return $this->hasMany(Prodi::class, 'fakultas_id');
+    }
 }

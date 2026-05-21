@@ -9,13 +9,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('prodi', function (Blueprint $table) {
+
             $table->id('prodi_id');
             $table->string('nama_prodi');
             $table->string('singkatan');
-
-            $table->foreignId('fakultas_id')->constrained('fakultas', 'fakultas_id')->onDelete('cascade');
-
+            $table->foreignId('fakultas_id');
             $table->timestamps();
+
         });
     }
 
